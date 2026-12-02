@@ -32,10 +32,10 @@ if not args.preview and not args.export:
     parser.error("Choose --preview or --export; review the preview before exporting.")
 
 
-from manual_geometry import (frame, four, nine, symbol, separator, footer,
+from manual_geometry import (emblem_outer, emblem_cutouts, symbol, separator,
     word_letters, top_letters, bottom_letters, ww, wh, word_height, place)
 
-cutouts = [("polytron-symbol-cutout", symbol), ("separator-cutout", separator)]
+cutouts = list(emblem_cutouts) + [("polytron-symbol-cutout", symbol), ("separator-cutout", separator)]
 cutouts += [(f"years-of-{name}", d) for name, d in top_letters]
 cutouts += [(f"innovation-{name}", d) for name, d in bottom_letters]
 
@@ -54,12 +54,15 @@ def document(width, height, vb, content, title="POLYTRON 49 — Master Vector Re
     )
 
 
-base = path("geometric-frame", frame) + path("anniversary-4", four) + path("anniversary-9", nine)
-# Pure even-odd compound path for footer + transparent lettering/symbol cutouts.
-# Avoids nested <mask> elements so Figma, Illustrator, CorelDRAW, and RIP software
-# all import and cut the negative-space lettering identically.
-footer_compound = path("footer-with-transparent-lettering", footer + "".join(d for _, d in cutouts))
-main_svg = document(88, 92, (880, 920), '<g id="POLYTRON-49-emblem">' + base + footer_compound + '</g>')
+# Single unified even-odd compound path for outer frame + 49 + footer + cutouts.
+# Eliminates all abutting-edge antialiasing hairline seams across Figma, browsers, PNG, and PDF.
+emblem_compound_d = emblem_outer + "".join(d for _, d in cutouts)
+main_svg = document(
+    88,
+    92,
+    (880, 920),
+    '<g id="POLYTRON-49-emblem">' + path("polytron-49-emblem-seamless", emblem_compound_d) + '</g>',
+)
 word_svg = document(70, word_height, (ww, wh), '<g id="POLYTRON-wordmark">' + ''.join(path(name, d) for name, d in word_letters) + '</g>')
 
 # Combined master artwork: 70 mm POLYTRON wordmark centered above 88 x 92 mm emblem
@@ -74,15 +77,7 @@ master_word_paths = "".join(
     path(f"wordmark-{name}", place(d, word_scale_in_master, 90.0, 0.0))
     for name, d in word_letters
 )
-master_emblem_paths = (
-    path("geometric-frame", place(frame, 1.0, 0.0, emblem_y_offset))
-    + path("anniversary-4", place(four, 1.0, 0.0, emblem_y_offset))
-    + path("anniversary-9", place(nine, 1.0, 0.0, emblem_y_offset))
-    + path(
-        "footer-with-transparent-lettering",
-        place(footer + "".join(d for _, d in cutouts), 1.0, 0.0, emblem_y_offset),
-    )
-)
+master_emblem_paths = path("polytron-49-emblem-seamless", place(emblem_compound_d, 1.0, 0.0, emblem_y_offset))
 master_svg = document(
     88,
     master_h_mm,

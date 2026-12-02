@@ -22,8 +22,8 @@ meta = json.loads((root / "metadata.json").read_text())
 
 for svg_path, png_path, spec, expected_paths in [
     (root / "polytron_wordmark.svg", root / "polytron_wordmark.png", meta["wordmark"], 8),
-    (root / "polytron_49_innovation.svg", root / "polytron_49_innovation.png", meta["main"], 4),
-    (out_root / "polytron-49-master.svg", out_root / "polytron-49-transparent.png", meta["master"], 12),
+    (root / "polytron_49_innovation.svg", root / "polytron_49_innovation.png", meta["main"], 1),
+    (out_root / "polytron-49-master.svg", out_root / "polytron-49-transparent.png", meta["master"], 9),
 ]:
     image = Image.open(png_path)
     assert image.mode == "RGBA"

@@ -101,15 +101,25 @@ word_height = 70*wh/ww
 top_letters, _ = layout("YEARS OF", FOOT, 58, 278, 690, 20.0, 46.0, kern_table=FOOT_KERN)
 bottom_letters, _ = layout("INNOVATION", FOOT, 58, 278, 782, 22.0, kern_table=FOOT_KERN)
 
-frame = "M0 0H880V630H868V12H12V630H0Z"
-four = "M408 12H450V514H544Q550 514 550 520V582Q550 588 544 588H450V630H370V588H12V524ZM130 514H370V190Z"
-nine = (
-    "M520 12H800L868 80V348L682 630H582L728 410"
-    "C695 415 654 416 626 413Q616 412 622 402"
-    "C632 385 652 368 678 364C772 350 834 287 834 212"
-    "C834 122 760 48 668 48C570 48 492 122 492 212"
-    "C492 238 500 262 511 282C524 306 502 336 476 366L450 338V76Z"
-)
+# Unified outer silhouette (frame + 4 + 9 + footer) with negative cutouts for
+# pure even-odd compound rendering, eliminating all abutting hairline seams.
+emblem_outer = "M0 0H880V920H0Z"
+emblem_cutouts = [
+    ("hole-top-left", "M12 12H408L12 524Z"),
+    ("hole-four-counter", "M130 514H370V190Z"),
+    ("hole-bottom-left-bar", "M12 588H370V630H12Z"),
+    ("hole-top-center-gap", "M450 12H520L450 76Z"),
+    ("hole-top-right-corner", "M800 12H868V80Q836 44 800 12Z"),
+    (
+        "hole-nine-bowl-and-gap",
+        "M450 338V514H544Q550 514 550 520V582Q550 588 544 588H450V630H582L728 410"
+        "C695 415 654 416 626 413Q616 412 622 402"
+        "C632 385 652 368 678 364C772 350 834 287 834 212"
+        "C834 122 760 48 668 48C570 48 492 122 492 212"
+        "C492 238 500 262 511 282C524 306 502 336 476 366Z",
+    ),
+    ("hole-bottom-right-corner", "M682 630L868 348V630Z"),
+]
 symbol = (
     "M72 842L75 738Q75 729 83 724L116 703Q121 700 126 703L160 724"
     "Q168 729 168 738V772Q168 780 160 785L120 805V784L140 773"
@@ -117,4 +127,3 @@ symbol = (
     "L94 824Q94 831 87 835Z"
 )
 separator = "M222 679C224.209 679 226 680.791 226 683V849C226 851.209 224.209 853 222 853C219.791 853 218 851.209 218 849V683C218 680.791 219.791 679 222 679Z"
-footer = "M0 630H880V920H0Z"
