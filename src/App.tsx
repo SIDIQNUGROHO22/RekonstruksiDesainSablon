@@ -1,4 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  exportArtworkFile,
+  exportSupportingAsset,
+  resolveAssetUrl,
+  type ExportFormat,
+  type ExportSpec,
+} from "./utils/exportArtwork";
 
 type IconName =
   | "grid"
@@ -120,17 +127,51 @@ const visualChecks = [
   "Proporsi dan detail visual disetujui",
 ];
 
+const masterExportOptions: Array<{
+  format: ExportFormat;
+  label: string;
+  filename: string;
+}> = [
+  { format: "SVG", label: "SVG — Master Vektor (.svg)", filename: "polytron-49-master.svg" },
+  {
+    format: "PNG",
+    label: "PNG — Transparan 600 DPI (.png)",
+    filename: "polytron-49-transparent.png",
+  },
+  { format: "PDF", label: "PDF — Vektor Siap Cetak (.pdf)", filename: "polytron-49-print-ready.pdf" },
+];
+
+const fileExportSpecs: Record<string, ExportSpec> = {
+  "polytron_wordmark.png": { target: "wordmark", format: "PNG", filename: "polytron_wordmark.png" },
+  "polytron_49_innovation.png": {
+    target: "main",
+    format: "PNG",
+    filename: "polytron_49_innovation.png",
+  },
+  "polytron_wordmark.svg": { target: "wordmark", format: "SVG", filename: "polytron_wordmark.svg" },
+  "polytron_49_innovation.svg": {
+    target: "main",
+    format: "SVG",
+    filename: "polytron_49_innovation.svg",
+  },
+  "polytron_49_print_ready.pdf": {
+    target: "master",
+    format: "PDF",
+    filename: "polytron_49_print_ready.pdf",
+  },
+};
+
 function Artwork({ className = "" }: { className?: string }) {
   return (
     <div className={`artwork ${className}`}>
       <img
         className="wordmark"
-        src="/artwork/polytron_wordmark.svg?v=4"
+        src={resolveAssetUrl("artwork/polytron_wordmark.svg?v=4")}
         alt="POLYTRON, dikonstruksi manual dari referensi visual"
       />
       <img
         className="anniversary"
-        src="/artwork/polytron_49_innovation.svg?v=4"
+        src={resolveAssetUrl("artwork/polytron_49_innovation.svg?v=4")}
         alt="Logo anniversary 49, simbol Polytron, dan tulisan YEARS OF INNOVATION"
       />
     </div>
@@ -148,6 +189,12 @@ export default function App() {
   const [expanded, setExpanded] = useState(false);
   const [checks, setChecks] = useState<string[]>([]);
   const [selectedFormat, setSelectedFormat] = useState("Semua berkas");
+  const [exportFormat, setExportFormat] = useState<ExportFormat>("SVG");
+  const [exportingKey, setExportingKey] = useState<string | null>(null);
+  const [exportStatus, setExportStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
   const dialogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -186,7 +233,45 @@ export default function App() {
 
   const openFiles = (format = "Semua berkas") => {
     setSelectedFormat(format);
+    if (format === "SVG" || format === "PNG" || format === "PDF") {
+      setExportFormat(format);
+    }
+    setExportStatus(null);
     setModal("download");
+  };
+
+  const runExport = async (key: string, formatLabel: string, task: () => Promise<void>) => {
+    if (exportingKey) return;
+    setExportingKey(key);
+    setExportStatus(null);
+    try {
+      await task();
+      setExportStatus({
+        type: "success",
+        message: "File berhasil disiapkan untuk diunduh.",
+      });
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      console.error(`[Export ${formatLabel}]`, error);
+      setExportStatus({
+        type: "error",
+        message: `Gagal mengekspor format ${formatLabel}: ${detail}`,
+      });
+    } finally {
+      setExportingKey(null);
+    }
+  };
+
+  const handleMasterExport = () => {
+    const selected = masterExportOptions.find((opt) => opt.format === exportFormat);
+    if (!selected) return;
+    void runExport(`master-${selected.format}`, selected.format, () =>
+      exportArtworkFile({
+        target: "master",
+        format: selected.format,
+        filename: selected.filename,
+      }),
+    );
   };
   return (
     <div className="app-shell">
@@ -253,7 +338,7 @@ export default function App() {
             setModal("reference");
           }}
         >
-          <img src="/references/damaged.jpg" alt="" />
+          <img src={resolveAssetUrl("references/damaged.jpg")} alt="" />
           <span>
             <strong>Original rusak</strong>
             <small>Foto 01 · Posisi desain</small>
@@ -267,7 +352,7 @@ export default function App() {
             setModal("reference");
           }}
         >
-          <img src="/references/reference.jpg" alt="" />
+          <img src={resolveAssetUrl("references/reference.jpg")} alt="" />
           <span>
             <strong>Referensi utuh</strong>
             <small>Foto 02 · Acuan utama</small>
@@ -414,7 +499,9 @@ export default function App() {
                             width: `${((inspectionPart === "main" ? 88 : 70) * inspectionZoom) / 100}mm`,
                             maxWidth: "none",
                           }}
-                          src={`/artwork/${inspectionPart === "main" ? "polytron_49_innovation" : "polytron_wordmark"}.svg?v=4`}
+                          src={resolveAssetUrl(
+                            `artwork/${inspectionPart === "main" ? "polytron_49_innovation" : "polytron_wordmark"}.svg?v=4`,
+                          )}
                           alt={`Detail vektor ${inspectionPart === "main" ? "49" : "POLYTRON"} pada zoom ${inspectionZoom}%`}
                         />
                       </div>
@@ -426,7 +513,7 @@ export default function App() {
                   ) : view === "reference" ? (
                     <div className="photo-preview">
                       <img
-                        src="/references/reference.jpg"
+                        src={resolveAssetUrl("references/reference.jpg")}
                         alt="Foto kedua: sablon Polytron 49 yang masih utuh"
                       />
                       <span>FOTO 02 — REFERENSI ASLI</span>
@@ -434,7 +521,10 @@ export default function App() {
                   ) : (
                     <div className="comparison">
                       <div className="comparison-photo">
-                        <img src="/references/reference.jpg" alt="Sablon asli pada foto kedua" />
+                        <img
+                          src={resolveAssetUrl("references/reference.jpg")}
+                          alt="Sablon asli pada foto kedua"
+                        />
                         <span>FOTO 02 · ASLI</span>
                       </div>
                       <div className={`comparison-art bg-${background}`}>
@@ -749,7 +839,7 @@ export default function App() {
                 </div>
                 <div className="export-proof">
                   <img
-                    src="/artwork/review/polytron_49_red_preview.png?v=4"
+                    src={resolveAssetUrl("artwork/review/polytron_49_red_preview.png?v=4")}
                     alt="Preview rekonstruksi manual v04, putih pada merah"
                   />
                   <div>
@@ -759,6 +849,7 @@ export default function App() {
                       draf, bukan final produksi.
                     </p>
                     <button
+                      type="button"
                       className="text-button"
                       onClick={() => {
                         setModal(null);
@@ -771,6 +862,50 @@ export default function App() {
                     </button>
                   </div>
                 </div>
+                <div className="export-selector">
+                  <label htmlFor="export-format-select">
+                    <span>Ekspor artwork master gabungan (POLYTRON + 49)</span>
+                    <select
+                      id="export-format-select"
+                      value={exportFormat}
+                      disabled={Boolean(exportingKey)}
+                      onChange={(e) => {
+                        setExportFormat(e.target.value as ExportFormat);
+                        setExportStatus(null);
+                      }}
+                    >
+                      {masterExportOptions.map((option) => (
+                        <option key={option.format} value={option.format}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    className="button button-dark export-primary-btn"
+                    disabled={Boolean(exportingKey)}
+                    onClick={handleMasterExport}
+                  >
+                    <Icon name="download" size={16} />
+                    {exportingKey === `master-${exportFormat}`
+                      ? `Menyiapkan ${exportFormat}...`
+                      : `Unduh ${exportFormat}`}
+                  </button>
+                </div>
+                {exportingKey && (
+                  <div className="export-feedback export-feedback-loading" role="status">
+                    Sedang memproses dan memverifikasi file unduhan...
+                  </div>
+                )}
+                {exportStatus && (
+                  <div
+                    className={`export-feedback export-feedback-${exportStatus.type}`}
+                    role={exportStatus.type === "error" ? "alert" : "status"}
+                  >
+                    {exportStatus.message}
+                  </div>
+                )}
                 <div className="download-list">
                   {files
                     .filter(
@@ -782,27 +917,66 @@ export default function App() {
                           {file.title}
                           <span>{file.type}</span>
                         </h3>
-                        {file.names.map((name) => (
-                          <a href={`/artwork/${name}?v=4`} download={name} key={name}>
-                            <span>{name}</span>
-                            <Icon name="download" size={16} />
-                          </a>
-                        ))}
+                        {file.names.map((name) => {
+                          const spec = fileExportSpecs[name];
+                          const isBusy = exportingKey === name;
+                          return (
+                            <button
+                              type="button"
+                              className="download-item-btn"
+                              key={name}
+                              disabled={Boolean(exportingKey)}
+                              onClick={() => {
+                                if (!spec) return;
+                                void runExport(name, spec.format, () => exportArtworkFile(spec));
+                              }}
+                            >
+                              <span>{isBusy ? `Menyiapkan ${name}...` : name}</span>
+                              <Icon name="download" size={16} />
+                            </button>
+                          );
+                        })}
                       </div>
                     ))}
                 </div>
-                <a className="readme-link" href="/artwork/BACA_SEBELUM_CETAK.txt" download>
+                <button
+                  type="button"
+                  className="readme-link"
+                  disabled={Boolean(exportingKey)}
+                  onClick={() =>
+                    void runExport("readme", "TXT", () =>
+                      exportSupportingAsset(
+                        "artwork/BACA_SEBELUM_CETAK.txt",
+                        "BACA_SEBELUM_CETAK.txt",
+                        "text/plain;charset=utf-8",
+                      ),
+                    )
+                  }
+                >
                   <Icon name="file" size={15} />
-                  Baca catatan ukuran & keterbatasan
-                </a>
-                <a
+                  {exportingKey === "readme"
+                    ? "Menyiapkan catatan..."
+                    : "Baca catatan ukuran & keterbatasan"}
+                </button>
+                <button
+                  type="button"
                   className="button button-dark download-all"
-                  href="/artwork/polytron_49_proof.zip"
-                  download
+                  disabled={Boolean(exportingKey)}
+                  onClick={() =>
+                    void runExport("zip", "ZIP", () =>
+                      exportSupportingAsset(
+                        "artwork/polytron_49_proof.zip",
+                        "polytron_49_proof.zip",
+                        "application/zip",
+                      ),
+                    )
+                  }
                 >
                   <Icon name="download" size={17} />
-                  Unduh paket draf (.zip)
-                </a>
+                  {exportingKey === "zip"
+                    ? "Menyiapkan paket draf (.zip)..."
+                    : "Unduh paket draf (.zip)"}
+                </button>
                 <p className="modal-footnote">
                   5 berkas desain + catatan teknis. Tidak termasuk foto referensi.
                 </p>
@@ -811,7 +985,7 @@ export default function App() {
               <>
                 <img
                   className="source-image"
-                  src={`/references/${reference}.jpg`}
+                  src={resolveAssetUrl(`references/${reference}.jpg`)}
                   alt={
                     reference === "reference"
                       ? "Foto kedua, desain utuh sebagai acuan utama rekonstruksi"
