@@ -125,12 +125,12 @@ function Artwork({ className = "" }: { className?: string }) {
     <div className={`artwork ${className}`}>
       <img
         className="wordmark"
-        src="/artwork/polytron_wordmark.svg?v=3"
+        src="/artwork/polytron_wordmark.svg?v=4"
         alt="POLYTRON, dikonstruksi manual dari referensi visual"
       />
       <img
         className="anniversary"
-        src="/artwork/polytron_49_innovation.svg?v=3"
+        src="/artwork/polytron_49_innovation.svg?v=4"
         alt="Logo anniversary 49, simbol Polytron, dan tulisan YEARS OF INNOVATION"
       />
     </div>
@@ -286,7 +286,7 @@ export default function App() {
           </div>
           <div className="version">
             <span className="version-dot" />
-            Draf rekonstruksi <span>v.03</span>
+            Draf rekonstruksi <span>v.04</span>
           </div>
         </div>
       </aside>
@@ -414,7 +414,7 @@ export default function App() {
                             width: `${((inspectionPart === "main" ? 88 : 70) * inspectionZoom) / 100}mm`,
                             maxWidth: "none",
                           }}
-                          src={`/artwork/${inspectionPart === "main" ? "polytron_49_innovation" : "polytron_wordmark"}.svg?v=3`}
+                          src={`/artwork/${inspectionPart === "main" ? "polytron_49_innovation" : "polytron_wordmark"}.svg?v=4`}
                           alt={`Detail vektor ${inspectionPart === "main" ? "49" : "POLYTRON"} pada zoom ${inspectionZoom}%`}
                         />
                       </div>
@@ -439,7 +439,7 @@ export default function App() {
                       </div>
                       <div className={`comparison-art bg-${background}`}>
                         <Artwork />
-                        <span>REDRAW MANUAL V.03</span>
+                        <span>REDRAW MANUAL V.04</span>
                       </div>
                     </div>
                   )}
@@ -503,7 +503,7 @@ export default function App() {
                     <span>
                       Rasio perlu konfirmasi.
                       <br />
-                      Hasil proporsional: <b>7 × 0,89 cm.</b>
+                      Hasil proporsional: <b>7 × 0,91 cm.</b>
                     </span>
                   </div>
                   <div className="spec-divider" />
@@ -596,7 +596,7 @@ export default function App() {
                     <div>
                       <strong>Ukuran wordmark belum cocok</strong>
                       <p>
-                        Rasio foto menghasilkan 7 × 0,89 cm. Ukur ulang tinggi cetak asli atau
+                        Rasio foto menghasilkan 7 × 0,91 cm. Ukur ulang tinggi cetak asli atau
                         berikan scan datar untuk memvalidasi ukuran 7 × 1,85 cm.
                       </p>
                     </div>
@@ -714,7 +714,7 @@ export default function App() {
               <div>
                 <span className="eyebrow">
                   {modal === "download"
-                    ? "ARTWORK PACKAGE / V.03"
+                    ? "ARTWORK PACKAGE / V.04"
                     : modal === "reference"
                       ? "SOURCE MATERIAL"
                       : "TENTANG REKONSTRUKSI"}
@@ -743,17 +743,17 @@ export default function App() {
                   <Icon name="info" />
                   <p>
                     <strong>Belum disetujui untuk produksi.</strong> Wordmark dipertahankan pada 7 ×
-                    0,89 cm, bukan 7 × 1,85 cm. Konfirmasi ukuran dan konstruksi manual sebelum
+                    0,91 cm, bukan 7 × 1,85 cm. Konfirmasi ukuran dan konstruksi manual sebelum
                     mencetak.
                   </p>
                 </div>
                 <div className="export-proof">
                   <img
-                    src="/artwork/review/polytron_49_red_preview.png?v=3"
-                    alt="Preview rekonstruksi manual v03, putih pada merah"
+                    src="/artwork/review/polytron_49_red_preview.png?v=4"
+                    alt="Preview rekonstruksi manual v04, putih pada merah"
                   />
                   <div>
-                    <strong>Preview manual v.03</strong>
+                    <strong>Preview manual v.04</strong>
                     <p>
                       Periksa kurva dan proporsi sebelum memakai berkas. Unduhan berikut adalah
                       draf, bukan final produksi.
@@ -783,7 +783,7 @@ export default function App() {
                           <span>{file.type}</span>
                         </h3>
                         {file.names.map((name) => (
-                          <a href={`/artwork/${name}?v=3`} download={name} key={name}>
+                          <a href={`/artwork/${name}?v=4`} download={name} key={name}>
                             <span>{name}</span>
                             <Icon name="download" size={16} />
                           </a>
@@ -839,7 +839,7 @@ export default function App() {
                 <h3>Yang perlu dikonfirmasi</h3>
                 <p>
                   Rasio wordmark pada foto tidak sesuai dengan ukuran 7 × 1,85 cm. Kami membangun
-                  proporsi berdasarkan acuan visual, menghasilkan sekitar 7 × 0,89 cm. Kecocokan
+                  proporsi berdasarkan acuan visual, menghasilkan sekitar 7 × 0,91 cm. Kecocokan
                   detail masih perlu dicocokkan dengan cetakan asli. Ini bukan master resmi dari
                   pemilik merek.
                 </p>

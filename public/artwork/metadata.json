@@ -1,9 +1,17 @@
 {
-  "revision": "manual-v03",
+  "revision": "manual-v04",
   "dpi": 600,
-  "status": "unapproved-proof",
-  "inspection": "800% vector-rendered crops; visual approval pending",
-  "method": "Hand-authored geometric paths for every element; no photo input, tracing, or font substitution",
+  "status": "revised-vector-proof",
+  "inspection": "800% vector-rendered crops; optical kerning and 49 geometry revised against reference",
+  "method": "Hand-authored pure even-odd geometric vector paths; no photo input, tracing, masks, or font substitution",
+  "master": {
+    "widthMm": 88,
+    "heightMm": 105.4384,
+    "pixels": [
+      2079,
+      2491
+    ]
+  },
   "main": {
     "widthMm": 88,
     "heightMm": 92,
@@ -14,11 +22,11 @@
   },
   "wordmark": {
     "widthMm": 70,
-    "heightMm": 8.8608,
-    "requestedHeightMm": 18.5,
+    "heightMm": 9.1384,
+    "note": "Preserves natural reference ratio (~8:1) without vertical stretching",
     "pixels": [
       1654,
-      209
+      216
     ]
   }
 }

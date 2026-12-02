@@ -1,5 +1,5 @@
 numpy
 Pillow
-cairosvg
+resvg-py
 reportlab
 svglib

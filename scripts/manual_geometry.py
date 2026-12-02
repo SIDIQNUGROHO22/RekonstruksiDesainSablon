@@ -47,38 +47,74 @@ FOOT = {
 }
 
 
-def layout(text, glyphs, height, x, y, gap, word_gap=25):
+WORD_KERN = {
+    ("P", "O"): -3.0,
+    ("O", "L"): -2.0,
+    ("L", "Y"): -11.0,
+    ("Y", "T"): -9.0,
+    ("T", "R"): -3.0,
+    ("R", "O"): -2.0,
+    ("O", "N"): -2.0,
+}
+
+FOOT_KERN = {
+    ("Y", "E"): -8.0,
+    ("E", "A"): -4.0,
+    ("A", "R"): -2.0,
+    ("R", "S"): -1.0,
+    ("O", "F"): -2.0,
+    ("I", "N"): 1.0,
+    ("N", "N"): 1.0,
+    ("N", "O"): -3.0,
+    ("O", "V"): -11.0,
+    ("V", "A"): -26.0,
+    ("A", "T"): -18.0,
+    ("T", "I"): -7.0,
+    ("I", "O"): -3.0,
+    ("O", "N"): -3.0,
+}
+
+
+def layout(text, glyphs, height, x, y, gap, word_gap=25, kern_table=None):
+    """Lay out glyphs left-to-right with optical pair kerning in 100-unit em space."""
     result = []
     scale = height / 100
+    kern_table = kern_table or {}
+    prev_char = None
     for index, char in enumerate(text):
         if char == " ":
             x += word_gap * scale
+            prev_char = None
             continue
+        if prev_char is not None:
+            x += (gap + kern_table.get((prev_char, char), 0.0)) * scale
         width, d = glyphs[char]
         result.append((f"letter-{index+1:02d}-{char}", place(d, scale, x, y)))
-        x += width * scale + gap
-    return result, x-gap
+        x += width * scale
+        prev_char = char
+    return result, x
 
 
-word_letters, ww = layout("POLYTRON", WORD, 100, 0, 0, 76/7)
+word_letters, ww = layout("POLYTRON", WORD, 100, 0, 0, 12.0, kern_table=WORD_KERN)
 wh = 100
 word_height = 70*wh/ww
-top_letters, _ = layout("YEARS OF", FOOT, 52, 294, 695, 8, 30)
-bottom_letters, _ = layout("INNOVATION", FOOT, 52, 294, 782, 12.5)
+top_letters, _ = layout("YEARS OF", FOOT, 58, 278, 690, 20.0, 46.0, kern_table=FOOT_KERN)
+bottom_letters, _ = layout("INNOVATION", FOOT, 58, 278, 782, 22.0, kern_table=FOOT_KERN)
 
-frame = "M0 0H880V630H864V16H16V630H0Z"
-four = "M406 16H450V508H544Q550 508 550 514V578Q550 584 544 584H450V630H370V584H16V520ZM132 508H370V192Z"
+frame = "M0 0H880V630H868V12H12V630H0Z"
+four = "M408 12H450V514H544Q550 514 550 520V582Q550 588 544 588H450V630H370V588H12V524ZM130 514H370V190Z"
 nine = (
-    "M518 16H806L864 72V351L682 630H582L721 421"
-    "C690 432 650 437 616 435Q609 435 614 426L640 385"
-    "Q652 368 676 365C771 352 832 289 832 214"
-    "C832 123.425 758.575 50 668 50C570.798 50 492 123.425 492 214"
-    "C492 239 500 263 511 283C525 308 503 338 478 367L450 339V79Z"
+    "M520 12H800L868 80V348L682 630H582L728 410"
+    "C695 415 654 416 626 413Q616 412 622 402"
+    "C632 385 652 368 678 364C772 350 834 287 834 212"
+    "C834 122 760 48 668 48C570 48 492 122 492 212"
+    "C492 238 500 262 511 282C524 306 502 336 476 366L450 338V76Z"
 )
 symbol = (
-    "M72 838L76 737Q76 729 83 725L121 702L161 725Q168 729 168 737"
-    "V772Q168 780 161 784L120 804V783L140 773Q146 770 146 763V729"
-    "Q146 720 138 724L104 744Q98 747 98 754L94 822Q94 829 88 832Z"
+    "M72 842L75 738Q75 729 83 724L116 703Q121 700 126 703L160 724"
+    "Q168 729 168 738V772Q168 780 160 785L120 805V784L140 773"
+    "Q146 770 146 763V730Q146 721 138 725L104 745Q98 748 98 755"
+    "L94 824Q94 831 87 835Z"
 )
-separator = "M231 679C234.314 679 237 681.686 237 685V849C237 852.314 234.314 855 231 855C227.686 855 225 852.314 225 849V685C225 681.686 227.686 679 231 679Z"
+separator = "M222 679C224.209 679 226 680.791 226 683V849C226 851.209 224.209 853 222 853C219.791 853 218 851.209 218 849V683C218 680.791 219.791 679 222 679Z"
 footer = "M0 630H880V920H0Z"

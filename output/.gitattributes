@@ -1,0 +1,3 @@
+# Store deliverable print binaries directly in Git for direct download and Figma Make sync.
+*.png -filter -diff -merge -text
+*.pdf -filter -diff -merge -text
