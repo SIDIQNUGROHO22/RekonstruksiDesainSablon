@@ -1,0 +1,19 @@
+POLYTRON 49 — DRAF KONSTRUKSI MANUAL V03 — BELUM DISETUJUI UNTUK PRODUKSI
+
+Bingkai dan angka digambar ulang dengan anchor geometris dan kurva Bezier.
+Seluruh huruf dibangun manual dari koordinat; tanpa tracing atau font pengganti.
+SVG wordmark: setiap huruf merupakan objek path terpisah.
+SVG utama: bingkai, 4, 9, footer, simbol, separator, dan setiap huruf dapat
+diedit. Lettering/simbol footer adalah negative space dengan mask alpha
+even-odd terpisah dalam <defs>. Semua paint path berwarna putih.
+Huruf footer adalah lubang transparan sesuai desain asli, bukan tinta merah.
+PDF dan PNG memakai geometri identik dalam compound path untuk kompatibilitas.
+
+Grafis utama: 88 × 92 mm. PNG [2079, 2173], 600 DPI.
+Wordmark: 70 × 8.8608 mm. PNG [1654, 209], 600 DPI.
+TINGGI WORDMARK BUKAN 18,5 mm. Ukuran 70 × 18,5 mm tidak cocok dengan rasio
+foto. Tidak dilakukan stretching; mohon konfirmasi atau berikan scan datar.
+Proporsi dan detail adalah interpretasi visual foto; bukan master resmi merek.
+Preview merah terpisah bukan file transfer sablon. Posisi di kaos belum terukur.
+Nama PDF mengikuti permintaan; bukan klaim siap produksi.
+Kurva diperiksa lewat crop vektor 800%; kecocokan visual perlu persetujuan.

@@ -1,0 +1,10 @@
+{
+  "description": "Reconstructs damaged t-shirt print designs from reference photos into production-ready vector files for screen printing, preserving original artwork accuracy and specifications.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

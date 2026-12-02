@@ -1,0 +1,5 @@
+numpy
+Pillow
+cairosvg
+reportlab
+svglib

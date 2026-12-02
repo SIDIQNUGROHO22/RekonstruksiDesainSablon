@@ -1,0 +1,24 @@
+{
+  "revision": "manual-v03",
+  "dpi": 600,
+  "status": "unapproved-proof",
+  "inspection": "800% vector-rendered crops; visual approval pending",
+  "method": "Hand-authored geometric paths for every element; no photo input, tracing, or font substitution",
+  "main": {
+    "widthMm": 88,
+    "heightMm": 92,
+    "pixels": [
+      2079,
+      2173
+    ]
+  },
+  "wordmark": {
+    "widthMm": 70,
+    "heightMm": 8.8608,
+    "requestedHeightMm": 18.5,
+    "pixels": [
+      1654,
+      209
+    ]
+  }
+}
