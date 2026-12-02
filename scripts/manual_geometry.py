@@ -98,8 +98,8 @@ def layout(text, glyphs, height, x, y, gap, word_gap=25, kern_table=None):
 word_letters, ww = layout("POLYTRON", WORD, 100, 0, 0, 12.0, kern_table=WORD_KERN)
 wh = 100
 word_height = 70*wh/ww
-top_letters, _ = layout("YEARS OF", FOOT, 58, 278, 690, 20.0, 46.0, kern_table=FOOT_KERN)
-bottom_letters, _ = layout("INNOVATION", FOOT, 58, 278, 782, 22.0, kern_table=FOOT_KERN)
+top_letters, _ = layout("YEARS OF", FOOT, 52, 296, 695, 22.0, 48.0, kern_table=FOOT_KERN)
+bottom_letters, _ = layout("INNOVATION", FOOT, 55, 292, 782, 24.5, kern_table=FOOT_KERN)
 
 # Unified outer silhouette (frame + 4 + 9 + footer) with negative cutouts for
 # pure even-odd compound rendering, eliminating all abutting hairline seams.
@@ -108,22 +108,22 @@ emblem_cutouts = [
     ("hole-top-left", "M12 12H408L12 524Z"),
     ("hole-four-counter", "M130 514H370V190Z"),
     ("hole-bottom-left-bar", "M12 588H370V630H12Z"),
-    ("hole-top-center-gap", "M450 12H520L450 76Z"),
-    ("hole-top-right-corner", "M800 12H868V80Q836 44 800 12Z"),
+    ("hole-top-center-gap", "M452 14H516L452 74Z"),
+    ("hole-top-right-corner", "M798 15H865V86Q836 45 798 15Z"),
     (
         "hole-nine-bowl-and-gap",
-        "M450 338V514H544Q550 514 550 520V582Q550 588 544 588H450V630H582L728 410"
-        "C695 415 654 416 626 413Q616 412 622 402"
-        "C632 385 652 368 678 364C772 350 834 287 834 212"
-        "C834 122 760 48 668 48C570 48 492 122 492 212"
-        "C492 238 500 262 511 282C524 306 502 336 476 366Z",
+        "M450 338V514H544Q550 514 550 520V582Q550 588 544 588H450V630H580L722 426"
+        "C688 433 648 435 618 433Q610 432 615 421"
+        "C628 394 652 370 682 364C774 348 836 286 836 212"
+        "C836 118 762 46 666 46C568 46 494 118 494 212"
+        "C494 238 501 262 512 282C524 304 502 336 476 368Z",
     ),
-    ("hole-bottom-right-corner", "M682 630L868 348V630Z"),
+    ("hole-bottom-right-corner", "M682 630L868 344V630Z"),
 ]
 symbol = (
-    "M72 842L75 738Q75 729 83 724L116 703Q121 700 126 703L160 724"
-    "Q168 729 168 738V772Q168 780 160 785L120 805V784L140 773"
-    "Q146 770 146 763V730Q146 721 138 725L104 745Q98 748 98 755"
-    "L94 824Q94 831 87 835Z"
+    "M70 840L75 730Q76 721 84 716L117 700Q121 698 125 700L162 723"
+    "Q169 727 169 735V768Q169 777 161 782L117 804V785Q117 780 121 778"
+    "L138 768Q143 764 143 757V729Q143 719 135 720L100 738Q96 741 96 748"
+    "L94 824Q94 829 88 832Z"
 )
-separator = "M222 679C224.209 679 226 680.791 226 683V849C226 851.209 224.209 853 222 853C219.791 853 218 851.209 218 849V683C218 680.791 219.791 679 222 679Z"
+separator = "M232 681C234.209 681 236 682.791 236 685V853C236 855.209 234.209 857 232 857C229.791 857 228 855.209 228 853V685C228 682.791 229.791 681 232 681Z"
